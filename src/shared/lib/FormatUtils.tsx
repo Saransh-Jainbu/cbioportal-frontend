@@ -151,6 +151,9 @@ export function getMutationalSignaturePercentage(
     if (Number.isNaN(proportion)) {
         return 'NA';
     } else {
+        if (proportion === 0) {
+            return '0%';
+        }
         if (100 * proportion < 1) {
             return '<1%';
         }

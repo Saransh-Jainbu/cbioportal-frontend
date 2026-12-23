@@ -7,6 +7,7 @@ import {
     formatSignificanceValueWithStyle,
     toConditionalPrecisionWithMinimum,
     roundLogRatio,
+    getMutationalSignaturePercentage,
     toFixedWithoutTrailingZeros,
     getPercentage,
     shortenStudyName,
@@ -215,5 +216,23 @@ describe('#formatSignificanceValueWithStyle() literal output', () => {
         expect(
             renderToStaticMarkup(formatSignificanceValueWithStyle(1e-10, -10))
         ).toBe('<b><span>1.00e-10</span></b>');
+    });
+});
+
+describe('#getMutationalSignaturePercentage()', () => {
+    it('returns 0% for exactly 0', () => {
+        expect(getMutationalSignaturePercentage(0)).toBe('0%');
+    });
+
+    it('returns <1% for a small positive value', () => {
+        expect(getMutationalSignaturePercentage(0.005)).toBe('<1%');
+    });
+
+    it('returns the rounded percentage for larger values', () => {
+        expect(getMutationalSignaturePercentage(0.5)).toBe('50%');
+    });
+
+    it('returns NA for NaN', () => {
+        expect(getMutationalSignaturePercentage(NaN)).toBe('NA');
     });
 });
